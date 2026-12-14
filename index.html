@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mulyana Astuti Ningarum — Personal Web</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f4f2ec;
+      background-image: 
+        radial-gradient(rgba(107, 83, 68, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(166, 138, 100, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: #4a3f35;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-typewriter {
+      font-family: 'Special Elite', cursive;
+    }
+
+    /* Efek sobekan kertas untuk foto utama */
+    .torn-paper {
+      clip-path: polygon(
+        2% 1%, 15% 0%, 30% 2%, 48% 0%, 65% 2%, 82% 0%, 98% 2%, 
+        100% 18%, 98% 35%, 100% 52%, 98% 70%, 100% 88%, 97% 99%, 
+        80% 97%, 62% 100%, 45% 98%, 28% 100%, 12% 97%, 1% 99%, 
+        0% 82%, 2% 65%, 0% 48%, 2% 30%, 0% 14%
+      );
+    }
+
+    /* Bingkai ala perangko / polaroid bergerigi */
+    .stamp-frame {
+      background: #ffffff;
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(74, 63, 53, 0.12);
+      border: 2px dashed #d6cbb9;
+    }
+
+    /* Navigasi aktif */
+    .nav-btn.active {
+      color: #6b5344;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-[#d6cbb9] selection:text-[#3b2f26]">
+
+  <!-- Dekorasi Bunga Sudut (SVG Aesthetic) -->
+  <div class="pointer-events-none fixed -bottom-10 -left-10 opacity-35 z-0 hidden md:block">
+    <svg width="240" height="240" viewBox="0 0 200 200" fill="none">
+      <circle cx="70" cy="130" r="45" fill="#e8e4d8"/>
+      <ellipse cx="70" cy="80" rx="18" ry="40" fill="#ffffff" transform="rotate(-15 70 130)"/>
+      <ellipse cx="115" cy="115" rx="40" ry="18" fill="#ffffff" transform="rotate(10 70 130)"/>
+      <ellipse cx="45" cy="110" rx="35" ry="16" fill="#f9f8f3" transform="rotate(-35 70 130)"/>
+      <circle cx="72" cy="128" r="10" fill="#c5a86a"/>
+    </svg>
+  </div>
+
+  <div class="pointer-events-none fixed -bottom-8 -right-8 opacity-40 z-0 hidden md:block">
+    <svg width="260" height="260" viewBox="0 0 200 200" fill="none">
+      <path d="M100 180 C110 130, 140 100, 180 80" stroke="#7d8c6e" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="130" cy="120" rx="22" ry="48" fill="#ffffff" transform="rotate(-35 130 120)"/>
+      <ellipse cx="155" cy="145" rx="45" ry="20" fill="#fbfaf6" transform="rotate(-15 155 145)"/>
+      <ellipse cx="110" cy="145" rx="20" ry="45" fill="#f5f3eb" transform="rotate(-65 110 145)"/>
+      <circle cx="135" cy="135" r="8" fill="#b89b5e"/>
+    </svg>
+  </div>
+
+  <!-- Navbar Editorial Sesuai Desain -->
+  <header class="w-full max-w-5xl mx-auto px-4 pt-6 pb-2 z-10">
+    <div class="border-t border-b border-[#6b5344]/60 py-3 relative flex items-center justify-between md:justify-around text-sm md:text-base">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn active text-[#4a3f35] hover:text-[#6b5344] transition px-2">
+        Home
+      </button>
+      <button onclick="switchTab('education')" id="nav-education" class="nav-btn text-[#4a3f35] hover:text-[#6b5344] transition px-2">
+        Pendidikan
+      </button>
+
+      <!-- Oval Center Badge -->
+      <div onclick="switchTab('home')" class="cursor-pointer bg-[#6b5344] text-[#f4f2ec] px-6 md:px-9 py-2 rounded-full border-2 border-[#f4f2ec] outline outline-1 outline-[#6b5344] shadow-sm transform hover:scale-105 transition">
+        <span class="font-serif-editorial text-lg md:text-2xl tracking-wide font-semibold">mulyanagraph</span>
+      </div>
+
+      <button onclick="switchTab('org')" id="nav-org" class="nav-btn text-[#4a3f35] hover:text-[#6b5344] transition px-2">
+        Organisasi
+      </button>
+      <button onclick="switchTab('contact')" id="nav-contact" class="nav-btn text-[#4a3f35] hover:text-[#6b5344] transition px-2">
+        Kontak
+      </button>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="w-full max-w-5xl mx-auto px-4 py-8 flex-1 z-10 flex items-center">
+
+    <!-- TAB 1: HOME (Scrapbook Collage Layout) -->
+    <section id="tab-home" class="tab-content w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      
+      <!-- Kolom Kiri: Judul Typewriter + Bio + Mini Gallery -->
+      <div class="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-5">
+        <div>
+          <h2 class="font-typewriter text-2xl md:text-3xl text-[#6b5344] tracking-wider">my little story</h2>
+          <div class="flex justify-center md:justify-start space-x-2 text-[#8c6d53] text-xs mt-1">
+            <span>♡</span><span>♡</span><span>♡</span>
+          </div>
+        </div>
+
+        <p class="text-xs md:text-sm leading-relaxed text-[#5c4e42] bg-white/50 p-4 rounded-xl border border-[#d6cbb9]/60 shadow-2xs">
+          Halo! Saya <strong>Mulyana Astuti Ningarum</strong>, lahir di Praya pada <strong>03 Mei 2006</strong>. Saat ini saya menempuh pendidikan sebagai mahasiswa semester 5 Program Studi <strong>Kewirausahaan</strong>, Fakultas Ekonomi dan Bisnis Islam, <strong>UIN Mataram</strong>.
+        </p>
+
+        <p class="text-xs md:text-sm leading-relaxed text-[#5c4e42]">
+          Di luar perkuliahan dan aktivitas kampus, waktu luang saya biasanya diisi dengan mendengarkan musik favorit dan menonton drama untuk mencari inspirasi baru.
+        </p>
+
+        <!-- Dua Kotak Kecil Ala Perangko (Hobi) -->
+        <div class="grid grid-cols-2 gap-3 pt-2 w-full max-w-[260px]">
+          <div class="stamp-frame transform -rotate-2 hover:rotate-0 transition">
+            <div class="bg-[#eae4d7] h-24 flex flex-col items-center justify-center text-[#6b5344] p-2 text-center">
+              <span class="text-2xl mb-1">🎧</span>
+              <span class="text-[11px] font-semibold">Listening Music</span>
+            </div>
+          </div>
+          <div class="stamp-frame transform rotate-2 hover:rotate-0 transition">
+            <div class="bg-[#e3decb] h-24 flex flex-col items-center justify-center text-[#6b5344] p-2 text-center">
+              <span class="text-2xl mb-1">🎬</span>
+              <span class="text-[11px] font-semibold">Watching Drama</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Tengah: Foto Utama Kamu (Torn Paper) + Color Palette Bar -->
+      <div class="md:col-span-4 flex flex-col items-center">
+        <div class="relative w-64 sm:w-72">
+          <!-- Bingkai Foto Sobek -->
+          <div class="bg-[#dfd7c8] p-2 torn-paper shadow-md">
+            <img 
+              src="foto saya.jpg.jpeg" 
+              alt="Mulyana Astuti Ningarum" 
+              class="w-full h-80 sm:h-96 object-cover object-center torn-paper"
+            >
+          </div>
+
+          <!-- Stiker Kecil di Bawah Kiri Foto -->
+          <div class="absolute bottom-6 -left-3 bg-white border border-[#6b5344] px-3 py-1 rounded-full shadow-sm flex items-center space-x-1.5 transform -rotate-6">
+            <span class="text-xs">🌼</span>
+            <span class="font-typewriter text-[10px] text-[#4a3f35]">est. 2006</span>
+          </div>
+        </div>
+
+        <!-- 3 Kotak Palet Warna Estetik -->
+        <div class="flex space-x-2 mt-4">
+          <div class="w-12 h-3 bg-[#8c6239]"></div>
+          <div class="w-12 h-3 bg-[#b89758]"></div>
+          <div class="w-12 h-3 bg-[#735132]"></div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Paragraf Editorial Tentang Peran & Semangat -->
+      <div class="md:col-span-4 flex flex-col justify-center space-y-5 text-xs md:text-sm leading-relaxed text-[#5c4e42] text-center md:text-left">
+        <div class="flex justify-center md:justify-end">
+          <span class="text-2xl opacity-70">🌿</span>
+        </div>
+
+        <p class="bg-white/50 p-4 rounded-xl border border-[#d6cbb9]/60">
+          Sebagai mahasiswa <strong>Kewirausahaan</strong> di UIN Mataram, saya percaya bahwa setiap ide besar berawal dari keberanian untuk memulai dan ketekunan dalam mengelola proses.
+        </p>
+
+        <p>
+          Saat ini saya juga dipercaya mengemban amanah sebagai <strong>Bendahara Umum</strong> di <em>HMPS Kewirausahaan UIN Mataram</em>—sebuah ruang belajar berharga untuk melatih ketelitian, manajemen keuangan organisasi, dan kerja sama tim.
+        </p>
+
+        <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-2">
+          <button onclick="switchTab('education')" class="bg-[#6b5344] text-[#f4f2ec] text-xs px-4 py-2 rounded-full hover:bg-[#523f33] transition">
+            Lihat Pendidikan →
+          </button>
+          <button onclick="switchTab('contact')" class="border border-[#6b5344] text-[#6b5344] text-xs px-4 py-2 rounded-full hover:bg-[#6b5344] hover:text-white transition">
+            Hubungi Saya
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RIWAYAT PENDIDIKAN -->
+    <section id="tab-education" class="tab-content hidden w-full max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="font-typewriter text-sm text-[#8c6d53]">academic journey</span>
+        <h2 class="font-serif-editorial text-3xl md:text-4xl font-bold text-[#4a3f35] mt-1">Riwayat Pendidikan</h2>
+        <div class="w-24 h-0.5 bg-[#6b5344]/40 mx-auto mt-3"></div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Kuliah -->
+        <div class="bg-white/80 border border-[#d6cbb9] rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider bg-[#6b5344] text-[#f4f2ec] px-2.5 py-0.5 rounded-full">Sekarang • Semester 5</span>
+            <h3 class="font-serif-editorial text-xl font-bold text-[#3b2f26] mt-2">UIN Mataram</h3>
+            <p class="text-xs md:text-sm text-[#5c4e42]">S1 Kewirausahaan — Fakultas Ekonomi dan Bisnis Islam</p>
+          </div>
+          <span class="text-2xl">🎓</span>
+        </div>
+
+        <!-- MA -->
+        <div class="bg-white/60 border border-[#d6cbb9] rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-semibold text-[#8c6d53]">Madrasah Aliyah</span>
+            <h3 class="font-serif-editorial text-lg font-bold text-[#3b2f26]">MA Plus Yanmu NW Praya</h3>
+          </div>
+          <span class="text-lg opacity-70">🏫</span>
+        </div>
+
+        <!-- MTs -->
+        <div class="bg-white/60 border border-[#d6cbb9] rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-semibold text-[#8c6d53]">Madrasah Tsanawiyah</span>
+            <h3 class="font-serif-editorial text-lg font-bold text-[#3b2f26]">MTs Darussalimin NW Sengkol</h3>
+          </div>
+          <span class="text-lg opacity-70">📚</span>
+        </div>
+
+        <!-- MI -->
+        <div class="bg-white/60 border border-[#d6cbb9] rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-semibold text-[#8c6d53]">Madrasah Ibtidaiyah</span>
+            <h3 class="font-serif-editorial text-lg font-bold text-[#3b2f26]">MI Sulamul Hidayah NW Sengkol</h3>
+          </div>
+          <span class="text-lg opacity-70">✏️</span>
+        </div>
+
+        <!-- RA -->
+        <div class="bg-white/60 border border-[#d6cbb9] rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-semibold text-[#8c6d53]">Raudhatul Athfal</span>
+            <h3 class="font-serif-editorial text-lg font-bold text-[#3b2f26]">RA Darussalimin NW Sengkol</h3>
+          </div>
+          <span class="text-lg opacity-70">🌱</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PENGALAMAN ORGANISASI -->
+    <section id="tab-org" class="tab-content hidden w-full max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="font-typewriter text-sm text-[#8c6d53]">leadership & activity</span>
+        <h2 class="font-serif-editorial text-3xl md:text-4xl font-bold text-[#4a3f35] mt-1">Pengalaman Organisasi</h2>
+        <div class="w-24 h-0.5 bg-[#6b5344]/40 mx-auto mt-3"></div>
+      </div>
+
+      <div class="bg-white/80 border border-[#d6cbb9] rounded-2xl p-6 md:p-8 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d6cbb9] pb-4">
+          <div>
+            <h3 class="font-serif-editorial text-2xl font-bold text-[#3b2f26]">HMPS Kewirausahaan UIN Mataram</h3>
+            <p class="text-sm font-semibold text-[#8c6239] mt-0.5">Bendahara Umum (Aktif)</p>
+          </div>
+          <span class="bg-[#eae4d7] text-[#4a3f35] text-xs font-semibold px-3 py-1 rounded-full">FEBI UIN Mataram</span>
+        </div>
+
+        <ul class="mt-4 space-y-2.5 text-xs md:text-sm text-[#5c4e42] list-disc list-inside">
+          <li>Mengelola perencanaan anggaran, pencatatan pemasukan, dan pengeluaran kas organisasi secara transparan dan akuntabel.</li>
+          <li>Menyusun laporan pertanggungjawaban keuangan untuk setiap program kerja himpunan mahasiswa.</li>
+          <li>Berkolaborasi dengan pengurus inti dalam mendukung kegiatan pengembangan jiwa kewirausahaan mahasiswa.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 4: KONTAK & MEDIA SOSIAL -->
+    <section id="tab-contact" class="tab-content hidden w-full max-w-2xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="font-typewriter text-sm text-[#8c6d53]">let's connect</span>
+        <h2 class="font-serif-editorial text-3xl md:text-4xl font-bold text-[#4a3f35] mt-1">Kontak & Media Sosial</h2>
+        <p class="text-xs md:text-sm text-[#5c4e42] mt-2">Jangan ragu untuk menyapa atau terhubung melalui akun di bawah ini.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Instagram -->
+        <a href="https://instagram.com/mulyanaastutii" target="_blank" class="bg-white/80 border border-[#d6cbb9] rounded-2xl p-5 text-center hover:border-[#6b5344] hover:shadow-md transition group">
+          <div class="text-2xl mb-2">📸</div>
+          <h4 class="font-bold text-sm text-[#3b2f26]">Instagram</h4>
+          <p class="text-xs text-[#8c6239] mt-1 group-hover:underline">@mulyanaastutii</p>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://tiktok.com/@mulyanaastuti__" target="_blank" class="bg-white/80 border border-[#d6cbb9] rounded-2xl p-5 text-center hover:border-[#6b5344] hover:shadow-md transition group">
+          <div class="text-2xl mb-2">🎵</div>
+          <h4 class="font-bold text-sm text-[#3b2f26]">TikTok</h4>
+          <p class="text-xs text-[#8c6239] mt-1 group-hover:underline">@mulyanaastuti__</p>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/6287744812260" target="_blank" class="bg-white/80 border border-[#d6cbb9] rounded-2xl p-5 text-center hover:border-[#6b5344] hover:shadow-md transition group">
+          <div class="text-2xl mb-2">💬</div>
+          <h4 class="font-bold text-sm text-[#3b2f26]">WhatsApp</h4>
+          <p class="text-xs text-[#8c6239] mt-1 group-hover:underline">0877-4481-2260</p>
+        </a>
+      </div>
+
+      <!-- Form Kirim Pesan Langsung ke WhatsApp -->
+      <form onsubmit="sendDirectWA(event)" class="mt-6 bg-white/80 border border-[#d6cbb9] rounded-2xl p-5 space-y-3">
+        <h4 class="font-serif-editorial text-lg font-bold text-[#3b2f26]">Kirim Pesan Cepat ke WhatsApp</h4>
+        <input type="text" id="sender-name" required placeholder="Nama kamu..." class="w-full bg-[#f9f8f4] border border-[#d6cbb9] rounded-lg px-3 py-2 text-xs md:text-sm outline-none focus:border-[#6b5344]">
+        <textarea id="sender-msg" required rows="2" placeholder="Tulis pesan untuk Mulyana..." class="w-full bg-[#f9f8f4] border border-[#d6cbb9] rounded-lg px-3 py-2 text-xs md:text-sm outline-none focus:border-[#6b5344]"></textarea>
+        <button type="submit" class="w-full bg-[#6b5344] text-[#f4f2ec] text-xs md:text-sm font-semibold py-2.5 rounded-xl hover:bg-[#523f33] transition">
+          Kirim via WhatsApp 📲
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-6 text-center z-10">
+    <div class="flex justify-center mb-1">
+      <span class="text-base">🌼</span>
+    </div>
+    <p class="font-serif-editorial tracking-[0.22em] text-xs md:text-sm uppercase text-[#6b5344] font-semibold">
+      MULYANA ASTUTI NINGARUM
+    </p>
+    <p class="text-[11px] text-[#8c6d53] mt-1">Praya, 03 Mei 2006 • UIN Mataram</p>
+  </footer>
+
+  <!-- JavaScript Navigasi Tab & WhatsApp -->
+  <script>
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const activeBtn = document.getElementById('nav-' + tabName);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function sendDirectWA(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value;
+      const msg = document.getElementById('sender-msg').value;
+      const waNumber = "6287744812260";
+      const text = `Halo Mulyana, saya ${name}.\n\n${msg}`;
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
